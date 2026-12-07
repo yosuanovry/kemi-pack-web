@@ -45,21 +45,21 @@ import { url } from '../lib/url';
 
       <dl class="manifest">
         <div class="row">
-          <dt><span class="cap">Ship from</span>Stock held in Indonesia</dt>
+          <dt>Stock held in Indonesia</dt>
           <dd>
             Our warehouse at Lio Baru Asri, Tangerang holds stock locally, close to your production line, so we can supply
             with short lead times.
           </dd>
         </div>
         <div class="row">
-          <dt><span class="cap">Backed by</span>KGI Group, since {company.parentSince}</dt>
+          <dt>KGI Group, since {company.parentSince}</dt>
           <dd>
             Our sister company {company.parent} has supplied raw materials to the Indonesian market since {company.parentSince}.
             Kemi-Pack brings the same sourcing relationships to primary packaging.
           </dd>
         </div>
         <div class="row">
-          <dt><span class="cap">Made to</span>Pharmaceutical standards</dt>
+          <dt>Pharmaceutical standards</dt>
           <dd>
             <ul role="list" class="chips">
               {company.standards.map((s) => <li>{s}</li>)}
@@ -67,7 +67,7 @@ import { url } from '../lib/url';
           </dd>
         </div>
         <div class="row">
-          <dt><span class="cap">Packed for</span>Six industries</dt>
+          <dt>Six industries</dt>
           <dd>
             <ul role="list" class="chips">
               {company.industries.map((s) => <li>{s}</li>)}
@@ -186,10 +186,6 @@ import { url } from '../lib/url';
     font-size: var(--step-2);
     line-height: 1.2;
     letter-spacing: -0.02em;
-  }
-  .row dt .cap {
-    margin-bottom: 0.45rem;
-    letter-spacing: 0.14em;
   }
   .row dd {
     max-width: 60ch;

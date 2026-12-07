@@ -61,10 +61,11 @@ const breadcrumb = {
           c.items.map((item, i) => (
             <article class="label item" aria-labelledby={`${c.slug}-${i}`}>
               <header class="item__head">
-                <span class="item__sku num" aria-hidden="true">
+                <h2 id={`${c.slug}-${i}`}>{item.name}</h2>
+                <span class="item__sku num">
+                  <span class="visually-hidden">Item code </span>
                   {c.code}.{String(i + 1).padStart(2, '0')}
                 </span>
-                <h2 id={`${c.slug}-${i}`}>{item.name}</h2>
               </header>
               {item.summary && <p class="item__summary">{item.summary}</p>}
               {item.specs && (
@@ -112,27 +113,29 @@ const breadcrumb = {
     <div class="wrap pn__grid">
       {
         prev ? (
-          <a href={url(`products/${prev.slug}/`)} class="pn__link">
-            <span class="cap">Previous · {prev.code}</span>
-            <span>{prev.name}</span>
+          <a href={url(`products/${prev.slug}/`)} class="pn__link" rel="prev">
+            <Icon name="arrow" class="pn__arrow pn__arrow--back" />
+            <b class="num">{prev.code}</b>
+            <span class="pn__name">{prev.name}</span>
           </a>
         ) : (
           <a href={url('products/')} class="pn__link">
-            <span class="cap">Back</span>
-            <span>Full catalog</span>
+            <Icon name="arrow" class="pn__arrow pn__arrow--back" />
+            <span class="pn__name">Full catalog</span>
           </a>
         )
       }
       {
         next ? (
-          <a href={url(`products/${next.slug}/`)} class="pn__link pn__next">
-            <span class="cap">Next · {next.code}</span>
-            <span>{next.name}</span>
+          <a href={url(`products/${next.slug}/`)} class="pn__link pn__next" rel="next">
+            <b class="num">{next.code}</b>
+            <span class="pn__name">{next.name}</span>
+            <Icon name="arrow" class="pn__arrow" />
           </a>
         ) : (
           <a href={url('products/')} class="pn__link pn__next">
-            <span class="cap">Back</span>
-            <span>Full catalog</span>
+            <span class="pn__name">Full catalog</span>
+            <Icon name="arrow" class="pn__arrow" />
           </a>
         )
       }
@@ -188,15 +191,18 @@ const breadcrumb = {
     gap: var(--space-m);
   }
   .item__head {
-    display: grid;
-    gap: 0.35rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
     padding-bottom: var(--space-s);
     border-bottom: var(--rule-w) solid var(--rule);
   }
   .item__sku {
-    font-size: 0.75rem;
+    flex: none;
+    font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.06em;
     color: var(--muted);
   }
   .item h2 {
@@ -258,19 +264,40 @@ const breadcrumb = {
     grid-template-columns: 1fr 1fr;
   }
   .pn__link {
-    display: grid;
-    gap: 0.25rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
     padding-block: var(--space-l);
     text-decoration: none;
     font-size: var(--step-2);
     font-weight: 600;
     letter-spacing: -0.02em;
   }
-  .pn__link:hover span:last-child {
+  .pn__link b {
+    color: var(--muted);
+  }
+  .pn__link :global(.pn__arrow) {
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+    align-self: center;
+    transition: translate 0.35s var(--ease-out);
+  }
+  .pn__link :global(.pn__arrow--back) {
+    rotate: 180deg;
+  }
+  .pn__link:hover .pn__name {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
+  .pn__link:hover :global(.pn__arrow) {
+    translate: -4px 0;
+  }
+  .pn__next:hover :global(.pn__arrow) {
+    translate: 4px 0;
+  }
   .pn__next {
+    justify-content: flex-end;
     text-align: right;
     border-left: 2px dashed rgb(20 36 63 / 0.35);
   }
@@ -288,6 +315,7 @@ const breadcrumb = {
       grid-template-columns: 1fr;
     }
     .pn__next {
+      justify-content: flex-start;
       text-align: left;
       border-left: 0;
       border-top: 2px dashed rgb(20 36 63 / 0.35);

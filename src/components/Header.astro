@@ -64,7 +64,15 @@ const current = Astro.url.pathname;
     position: sticky;
     top: 0;
     z-index: 50;
-    border-bottom: 1px solid rgb(157 178 209 / 0.22);
+    border-bottom: 2px dashed rgb(157 178 209 / 0.45);
+  }
+  /* the brand block reads as the label's ship-from field */
+  .brand {
+    padding-right: clamp(1rem, 2.5vw, 2rem);
+    border-right: 2px dashed rgb(157 178 209 / 0.45);
+    align-self: stretch;
+    display: flex;
+    align-items: center;
   }
   .bar {
     display: flex;
