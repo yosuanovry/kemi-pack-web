@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+.impeccable/questions/
+.impeccable/serve.out
+.impeccable/wait.out
+.impeccable/review/
+.impeccable/mocks/

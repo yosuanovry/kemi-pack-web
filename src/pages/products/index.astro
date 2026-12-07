@@ -1,0 +1,195 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CloseCta from '../../components/CloseCta.astro';
+import ProductArt from '../../components/ProductArt.astro';
+import Icon from '../../components/Icon.astro';
+import { categories } from '../../data/products';
+import { url } from '../../lib/url';
+---
+
+<Base
+  title="Products"
+  description="Kemi-Pack catalog: primary packaging glass, prefilled syringes and cartridges, plastic packaging, accessories, tubes, IV caps and ports, rubber stoppers and flip-off seals."
+>
+  <PageHead
+    title="Catalog"
+    lede="Seven families of primary packaging, coded A to G as in our company profile. Open a family for sizes, materials and standards."
+  />
+
+  <!-- Running header: names the range in view, the active family keeps its tag -->
+  <nav class="runner" aria-label="Catalog families">
+    <div class="wrap runner__inner">
+      <ol role="list">
+        {
+          categories.map((c) => (
+            <li>
+              <a href={`#${c.slug}`} data-target={c.slug}>
+                <b>{c.code}</b>
+                <span>{c.short}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </nav>
+
+  <div class="ground-stock">
+    {
+      categories.map((c) => (
+        <section id={c.slug} class="fam" aria-labelledby={`${c.slug}-h`}>
+          <div class="wrap fam__grid">
+            <span class="fam__code" aria-hidden="true">
+              {c.code}
+            </span>
+            <div class="fam__body">
+              <h2 id={`${c.slug}-h`}>{c.name}</h2>
+              <p class="fam__lede">{c.lede}</p>
+              <ul role="list" class="fam__items">
+                {c.items.map((i) => (
+                  <li>{i.name}</li>
+                ))}
+              </ul>
+              <a class="link-arrow" href={url(`products/${c.slug}/`)}>
+                Specifications for {c.short.toLowerCase()} <Icon name="arrow" />
+              </a>
+            </div>
+            <div class="fam__art label">
+              <ProductArt kind={c.slug} />
+              <span class="cap">Illustration · photo to follow</span>
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <CloseCta heading="Not sure which family you need?" text="Tell us your product and fill volume. We will suggest the right container and closure." />
+</Base>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.runner a')];
+  const byId = new Map(links.map((a) => [a.dataset.target, a]));
+  const set = (id: string) => {
+    links.forEach((a) => a.removeAttribute('aria-current'));
+    const a = byId.get(id);
+    if (a) {
+      a.setAttribute('aria-current', 'true');
+      a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  };
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => e.isIntersecting && set((e.target as HTMLElement).id));
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  document.querySelectorAll<HTMLElement>('.fam').forEach((s) => io.observe(s));
+</script>
+
+<style>
+  .runner {
+    position: sticky;
+    top: 4.5rem;
+    z-index: 40;
+    background: var(--stock);
+    border-bottom: var(--rule-w) solid var(--rule);
+  }
+  .runner ol {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .runner a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 3.25rem;
+    padding-inline: 0.85rem;
+    white-space: nowrap;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+  .runner b {
+    font-weight: 700;
+    color: var(--navy-ink);
+  }
+  .runner a:hover {
+    color: var(--navy-ink);
+  }
+  .runner a[aria-current] {
+    background: var(--orange);
+    color: var(--navy-deep);
+  }
+  .fam {
+    padding-block: var(--space-xl);
+    border-bottom: 2px dashed rgb(20 36 63 / 0.35);
+    scroll-margin-top: 8rem;
+  }
+  .fam__grid {
+    display: grid;
+    grid-template-columns: clamp(5rem, 10vw, 9rem) 1fr minmax(12rem, 18rem);
+    gap: var(--space-l);
+    align-items: start;
+  }
+  .fam__code {
+    font-size: var(--stencil);
+    font-weight: 700;
+    line-height: 0.8;
+    color: var(--navy);
+  }
+  .fam__body h2 {
+    font-size: var(--step-3);
+  }
+  .fam__lede {
+    margin-top: var(--space-s);
+    font-size: var(--step-1);
+    color: var(--muted);
+    max-width: 56ch;
+  }
+  .fam__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block: var(--space-m);
+  }
+  .fam__items li {
+    padding: 0.3rem 0.75rem;
+    border: var(--rule-w) solid var(--rule);
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: #fff;
+  }
+  .fam__art {
+    padding: var(--space-m) var(--space-m) var(--space-s);
+    color: var(--navy);
+    display: grid;
+    gap: var(--space-s);
+    background: #fff;
+  }
+  .fam__art :global(.art) {
+    max-height: 12rem;
+  }
+  @media (max-width: 52rem) {
+    .runner {
+      top: 4.5rem;
+    }
+    .fam__grid {
+      grid-template-columns: 4rem 1fr;
+    }
+    .fam__code {
+      font-size: 3.5rem;
+    }
+    .fam__art {
+      grid-column: 2;
+      max-width: 16rem;
+    }
+  }
+</style>

@@ -1,0 +1,301 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CloseCta from '../../components/CloseCta.astro';
+import ProductArt from '../../components/ProductArt.astro';
+import Barcode from '../../components/Barcode.astro';
+import Icon from '../../components/Icon.astro';
+import { categories, type Category } from '../../data/products';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return categories.map((c, i) => ({
+    params: { slug: c.slug },
+    props: { c, prev: categories[i - 1], next: categories[i + 1] },
+  }));
+}
+
+interface Props {
+  c: Category;
+  prev?: Category;
+  next?: Category;
+}
+const { c, prev, next } = Astro.props;
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL(url(), Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Products', item: new URL(url('products/'), Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: c.name, item: new URL(url(`products/${c.slug}/`), Astro.site).href },
+  ],
+};
+---
+
+<Base title={c.name} description={`${c.name} from Kemi-Pack: ${c.lede}`} schema={[breadcrumb]}>
+  <PageHead
+    title={c.name}
+    lede={c.lede}
+    code={c.code}
+    trail={[
+      { href: url(), label: 'Home' },
+      { href: url('products/'), label: 'Products' },
+    ]}
+  >
+    <p class="for"><span class="cap">For</span> {c.industries.join(' · ')}</p>
+  </PageHead>
+
+  <section class="ground-stock section items-wrap" aria-label={`${c.name} products`}>
+    <div class="wrap layout">
+      <div class="side">
+        <div class="label art">
+          <ProductArt kind={c.slug} />
+          <span class="cap">Illustration · photo to follow</span>
+        </div>
+        <a class="tag" href={url(`contact/?family=${c.slug}`)}>Quote for {c.short.toLowerCase()} <Icon name="arrow" /></a>
+      </div>
+
+      <div class="items">
+        {
+          c.items.map((item, i) => (
+            <article class="label item" aria-labelledby={`${c.slug}-${i}`}>
+              <header class="item__head">
+                <span class="item__sku num" aria-hidden="true">
+                  {c.code}.{String(i + 1).padStart(2, '0')}
+                </span>
+                <h2 id={`${c.slug}-${i}`}>{item.name}</h2>
+              </header>
+              {item.summary && <p class="item__summary">{item.summary}</p>}
+              {item.specs && (
+                <dl class="specs">
+                  {item.specs.map((s) => (
+                    <div>
+                      <dt class="cap">{s.label}</dt>
+                      <dd class="num">{s.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {item.points && (
+                <ul role="list" class="points">
+                  {item.points.map((p) => (
+                    <li>
+                      <Icon name="check" />
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {item.list && (
+                <div class="range">
+                  <span class="cap">Range</span>
+                  <ul role="list">
+                    {item.list.map((l) => (
+                      <li>{l}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {!item.summary && !item.specs && !item.points && !item.list && (
+                <p class="item__summary">Sizes and specifications on request.</p>
+              )}
+            </article>
+          ))
+        }
+        <Barcode value={`KEMI-PACK ${c.code} ${c.slug.toUpperCase()}`} height={32} class="tail" />
+      </div>
+    </div>
+  </section>
+
+  <nav class="pn ground-gray" aria-label="Other product families">
+    <div class="wrap pn__grid">
+      {
+        prev ? (
+          <a href={url(`products/${prev.slug}/`)} class="pn__link">
+            <span class="cap">Previous · {prev.code}</span>
+            <span>{prev.name}</span>
+          </a>
+        ) : (
+          <a href={url('products/')} class="pn__link">
+            <span class="cap">Back</span>
+            <span>Full catalog</span>
+          </a>
+        )
+      }
+      {
+        next ? (
+          <a href={url(`products/${next.slug}/`)} class="pn__link pn__next">
+            <span class="cap">Next · {next.code}</span>
+            <span>{next.name}</span>
+          </a>
+        ) : (
+          <a href={url('products/')} class="pn__link pn__next">
+            <span class="cap">Back</span>
+            <span>Full catalog</span>
+          </a>
+        )
+      }
+    </div>
+  </nav>
+
+  <CloseCta
+    heading={`Need ${c.short.toLowerCase()}?`}
+    text="Tell us the item, size, colour and quantity. We will reply with availability and a quotation."
+    query={`?family=${c.slug}`}
+  />
+</Base>
+
+<style>
+  .for {
+    margin-top: var(--space-m);
+    color: #fff;
+    font-weight: 500;
+  }
+  .for .cap {
+    display: inline;
+    margin-right: 0.5rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(14rem, 20rem) 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+  .side {
+    position: sticky;
+    top: 7rem;
+    display: grid;
+    gap: var(--space-m);
+    justify-items: start;
+  }
+  .art {
+    width: 100%;
+    padding: var(--space-m) var(--space-m) var(--space-s);
+    background: #fff;
+    color: var(--navy);
+    display: grid;
+    gap: var(--space-s);
+  }
+  .items {
+    display: grid;
+    gap: var(--space-l);
+  }
+  .item {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: #fff;
+    display: grid;
+    gap: var(--space-m);
+  }
+  .item__head {
+    display: grid;
+    gap: 0.35rem;
+    padding-bottom: var(--space-s);
+    border-bottom: var(--rule-w) solid var(--rule);
+  }
+  .item__sku {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+  .item h2 {
+    font-size: var(--step-2);
+  }
+  .item__summary {
+    color: var(--muted);
+    max-width: 62ch;
+  }
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 0.25rem 1rem;
+    padding-block: 0.5rem;
+    border-block: 2px dashed rgb(20 36 63 / 0.3);
+  }
+  .specs div {
+    padding-block: 0.5rem;
+  }
+  .specs dd {
+    margin-top: 0.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .points {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .points li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: 0.6rem;
+    align-items: start;
+  }
+  .points :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.2rem;
+    color: var(--navy);
+  }
+  .range ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+  .range li {
+    padding: 0.25rem 0.65rem;
+    border: 1px solid rgb(20 36 63 / 0.4);
+    font-size: 0.875rem;
+  }
+  .items :global(.tail) {
+    width: 14rem;
+    justify-self: end;
+    color: var(--muted);
+  }
+  .pn__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .pn__link {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: var(--space-l);
+    text-decoration: none;
+    font-size: var(--step-2);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .pn__link:hover span:last-child {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .pn__next {
+    text-align: right;
+    border-left: 2px dashed rgb(20 36 63 / 0.35);
+  }
+  @media (max-width: 52rem) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .side {
+      position: static;
+      grid-template-columns: minmax(0, 12rem) 1fr;
+      align-items: end;
+      width: 100%;
+    }
+    .pn__grid {
+      grid-template-columns: 1fr;
+    }
+    .pn__next {
+      text-align: left;
+      border-left: 0;
+      border-top: 2px dashed rgb(20 36 63 / 0.35);
+    }
+  }
+  @media (max-width: 30rem) {
+    .side {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CloseCta from '../components/CloseCta.astro';
+import Barcode from '../components/Barcode.astro';
+import { company } from '../data/company';
+---
+
+<Base
+  title="About"
+  description="Kemi-Pack (PT. Kemilau Gema Indopack) was founded in 2025 within the KGI Group to supply primary packaging to Indonesian pharmaceutical, biotech, veterinary and cosmetic manufacturers."
+>
+  <PageHead title="A packaging partner built on a supply chain since 2007." code="KGI" />
+
+  <section class="section ground-stock" aria-labelledby="story-h">
+    <div class="wrap story">
+      <div class="prose">
+        <h2 id="story-h" class="visually-hidden">Our story</h2>
+        <p class="lead">{company.about}</p>
+        <p>
+          We focus on primary packaging: the glass, plastic and rubber that touch your product. That means vials,
+          ampoules, prefilled syringes, cartridges, bottles, tubes, IV caps and stoppers, held in stock at our
+          warehouse in Tangerang.
+        </p>
+      </div>
+
+      <aside class="label lineage" aria-labelledby="lineage-h">
+        <h3 id="lineage-h" class="cap">Lineage</h3>
+        <ol role="list">
+          <li>
+            <span class="yr num">{company.parentSince}</span>
+            <span><strong>{company.parent}</strong> begins supplying raw materials to the Indonesian market.</span>
+          </li>
+          <li>
+            <span class="yr num">{company.founded}</span>
+            <span><strong>{company.legalName}</strong> is founded within the {company.group} for primary packaging.</span>
+          </li>
+        </ol>
+        <Barcode value={`KGI ${company.parentSince}-${company.founded}`} height={30} />
+      </aside>
+    </div>
+  </section>
+
+  <section class="section ground-navy" aria-labelledby="vm-h">
+    <div class="wrap">
+      <h2 id="vm-h" class="visually-hidden">Vision and mission</h2>
+      <div class="vm">
+        <div>
+          <span class="cap">Vision</span>
+          <p class="vision">{company.vision}</p>
+        </div>
+        <div>
+          <span class="cap">Mission</span>
+          <ul role="list" class="mission">
+            {company.mission.map((m) => <li>{m}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-stock" aria-labelledby="std-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="std-h">Standards our products are made to</h2>
+        <p>Our glass and pharmaceutical packaging is sourced from producers working to these standards.</p>
+      </div>
+      <ul role="list" class="std">
+        {company.standards.map((s) => <li>{s}</li>)}
+      </ul>
+      <div class="industries">
+        <span class="cap">Industries we serve</span>
+        <p>{company.industries.join(' · ')}</p>
+      </div>
+    </div>
+  </section>
+
+  <CloseCta />
+</Base>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+  .lead {
+    font-size: var(--step-2);
+    line-height: 1.45;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .prose p:not(.lead) {
+    color: var(--muted);
+    font-size: var(--step-1);
+  }
+  .lineage {
+    padding: var(--space-m);
+    display: grid;
+    gap: var(--space-m);
+  }
+  .lineage ol {
+    display: grid;
+  }
+  .lineage li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-top: 2px dashed rgb(20 36 63 / 0.35);
+  }
+  .yr {
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+  .vm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+  }
+  .vm .cap {
+    margin-bottom: var(--space-m);
+  }
+  .vision {
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .mission li {
+    padding-block: var(--space-s);
+    border-top: 2px dashed rgb(157 178 209 / 0.4);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+  .mission li:last-child {
+    border-bottom: 2px dashed rgb(157 178 209 / 0.4);
+  }
+  .std {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .std li {
+    padding: 0.75rem 1.25rem;
+    border: var(--rule-w) solid var(--rule);
+    background: #fff;
+    font-weight: 600;
+    font-size: var(--step-1);
+  }
+  .industries {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-m);
+    border-top: var(--rule-w) solid var(--rule);
+  }
+  .industries p {
+    margin-top: 0.4rem;
+    font-size: var(--step-2);
+    font-weight: 500;
+  }
+  @media (max-width: 52rem) {
+    .story,
+    .vm {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

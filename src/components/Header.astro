@@ -1,0 +1,170 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { url, isCurrent } from '../lib/url';
+
+const nav = [
+  { href: '', label: 'Home' },
+  { href: 'about/', label: 'About' },
+  { href: 'products/', label: 'Products' },
+  { href: 'contact/', label: 'Contact' },
+];
+const current = Astro.url.pathname;
+---
+
+<header class="site-header ground-navy">
+  <div class="wrap bar">
+    <a class="brand" href={url()} aria-label="Kemi-Pack home">
+      <Logo size={42} />
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <Icon name="menu" class="i-open" />
+      <Icon name="close" class="i-close" />
+      <span class="visually-hidden">Menu</span>
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul role="list">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={url(item.href)} aria-current={isCurrent(current, item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="tag tag--small" href={url('contact/')}>Request a quote</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      nav.dataset.open = String(open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        btn.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid rgb(157 178 209 / 0.22);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    min-height: 4.5rem;
+  }
+  .brand {
+    text-decoration: none;
+    color: #fff;
+  }
+  .nav ul {
+    display: flex;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2.75rem);
+  }
+  .nav ul a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .nav ul a:hover {
+    border-color: var(--steel);
+  }
+  .nav ul a[aria-current='page'] {
+    border-color: var(--orange);
+  }
+  .tag--small {
+    min-height: 2.75rem;
+    padding-block: 0.55rem;
+    font-size: 0.9375rem;
+  }
+  .menu-btn {
+    display: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: none;
+    border: 1.5px solid rgb(157 178 209 / 0.5);
+    color: #fff;
+    cursor: pointer;
+  }
+  .menu-btn svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  .menu-btn .i-close,
+  .menu-btn[aria-expanded='true'] .i-open {
+    display: none;
+  }
+  .menu-btn[aria-expanded='true'] .i-close {
+    display: block;
+  }
+
+  @media (max-width: 52rem) {
+    .menu-btn {
+      display: grid;
+    }
+    .nav {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-m);
+      padding: var(--space-m) var(--gutter) var(--space-l);
+      background: var(--navy);
+      border-bottom: 1px solid rgb(157 178 209 / 0.22);
+    }
+    .nav[data-open='true'] {
+      display: flex;
+    }
+    .nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav ul li + li {
+      border-top: 1px dashed rgb(157 178 209 / 0.35);
+    }
+    .nav ul a {
+      display: block;
+      padding-block: 0.9rem;
+      font-size: 1.125rem;
+      border: 0;
+    }
+    .nav ul a[aria-current='page'] {
+      color: var(--orange);
+    }
+    .tag--small {
+      align-self: flex-start;
+    }
+  }
+</style>

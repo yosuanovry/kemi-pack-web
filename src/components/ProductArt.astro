@@ -1,0 +1,90 @@
+---
+// PLACEHOLDER product drawings: line art in the label's own technique,
+// standing in until real product photography is supplied.
+// Each drawing sits in a 120 x 160 box with one dimension leader.
+interface Props {
+  kind: string;
+  class?: string;
+  dim?: string;
+}
+const { kind, class: cls, dim } = Astro.props;
+
+const shapes: Record<string, { d: string; fill?: string; dimY: [number, number]; label: string }> = {
+  glass: {
+    // tubular vial with crimp crown
+    d: 'M40 22h40v10H40zM46 32h28v8c0 4 16 6 16 14v88c0 5-3 8-8 8H38c-5 0-8-3-8-8V54c0-8 16-10 16-14z M30 70h60',
+    fill: 'M31 70h58v72c0 4-2 7-7 7H38c-5 0-7-3-7-7z',
+    dimY: [22, 150],
+    label: '2–100 ml',
+  },
+  'syringe-cartridge': {
+    d: 'M57 4h6v26h-6zM44 4h32M36 30h48v6H36zM50 36h20v94H50zM54 130h12v8H54zM58 138h4v18h-4z M50 60h20M50 80h6M50 100h20',
+    fill: 'M51 62h18v67H51z',
+    dimY: [30, 138],
+    label: '1–10 ml',
+  },
+  plastic: {
+    d: 'M46 14h28v20H46zM50 34h20v10c0 3 22 8 22 22v76c0 5-3 8-8 8H36c-5 0-8-3-8-8V66c0-14 22-19 22-22z M46 20h28M46 26h28',
+    fill: 'M29 96h62v46c0 5-3 7-7 7H36c-4 0-7-2-7-7z',
+    dimY: [14, 150],
+    label: '2–100 ml',
+  },
+  accessories: {
+    d: 'M60 6c-12 0-16 10-16 20v12h32V26c0-10-4-20-16-20zM40 38h40v14H40zM54 52h12v76l-3 22h-6l-3-22z',
+    fill: 'M55 100h10v28l-2 20h-6l-2-20z',
+    dimY: [6, 150],
+    label: 'Cap · spray · pipette',
+  },
+  tubes: {
+    d: 'M28 10h64v8H28zM30 18h60l-6 104H36zM36 122h48l-6 8H42zM50 130h20v22H50z M30 40h60M31 52h58',
+    fill: 'M33 60h54l-4 62H37z',
+    dimY: [10, 152],
+    label: 'Alu · ABL · PBL',
+  },
+  'iv-caps-ports': {
+    d: 'M24 70h72v22H24zM32 92h56v14H32zM38 70V44h14v26M68 70V44h14v26M36 36h18v8H36zM66 36h18v8H66zM44 106h32v40H44z',
+    fill: 'M45 118h30v28H45z',
+    dimY: [36, 146],
+    label: 'Bag · bottle',
+  },
+  stoppers: {
+    d: 'M26 30h68v20H26zM22 24h76v6H22zM40 50h40v18H40zM44 68h32v34c0 6-4 10-16 10s-16-4-16-10z M26 120h68v14H26zM34 134h52v18H34z',
+    fill: 'M27 31h66v18H27z',
+    dimY: [24, 112],
+    label: 'Stopper · flip-off',
+  },
+};
+const s = shapes[kind] ?? shapes.glass;
+const [y1, y2] = s.dimY;
+const caption = dim ?? s.label;
+---
+
+<svg class:list={['art', cls]} viewBox="0 0 160 160" role="img" aria-label={`Placeholder drawing: ${kind.replace(/-/g, ' ')}`}>
+  {s.fill && <path d={s.fill} fill="currentColor" opacity="0.12" />}
+  <path d={s.d} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+  <g stroke="currentColor" stroke-width="0.9" opacity="0.75">
+    <line x1="112" y1={y1} x2="134" y2={y1} />
+    <line x1="112" y1={y2} x2="134" y2={y2} />
+    <line x1="128" y1={y1 + 2} x2="128" y2={y2 - 2} />
+    <path d={`M125 ${y1 + 7}l3-5 3 5M125 ${y2 - 7}l3 5 3-5`} fill="none" />
+  </g>
+  <text
+    x="140"
+    y={(y1 + y2) / 2}
+    transform={`rotate(90 140 ${(y1 + y2) / 2})`}
+    text-anchor="middle"
+    font-family="Poppins, sans-serif"
+    font-size="7.5"
+    font-weight="600"
+    letter-spacing="0.8"
+    fill="currentColor">{caption}</text
+  >
+</svg>
+
+<style>
+  .art {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+</style>

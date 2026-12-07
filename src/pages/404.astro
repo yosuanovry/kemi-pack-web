@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="Page not found" description="This page could not be found.">
+  <section class="nf ground-navy">
+    <div class="wrap">
+      <div class="label slip">
+        <span class="cap">Delivery note · Undeliverable</span>
+        <h1>We couldn't find that page.</h1>
+        <p>The link may be old, or the page has moved. Try the catalog, or ask us directly.</p>
+        <div class="actions">
+          <a class="tag" href={url('products/')}>Open the catalog <Icon name="arrow" /></a>
+          <a class="link-arrow" href={url()}>Home <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding-block: var(--space-2xl);
+    min-height: 70vh;
+    display: grid;
+    align-items: center;
+  }
+  .slip {
+    max-width: 38rem;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    rotate: -1deg;
+    display: grid;
+    gap: var(--space-m);
+  }
+  h1 {
+    font-size: var(--step-3);
+  }
+  p {
+    color: var(--muted);
+    font-size: var(--step-1);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-l);
+    align-items: center;
+  }
+</style>

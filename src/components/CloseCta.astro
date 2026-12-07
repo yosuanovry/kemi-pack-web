@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro';
+import { company } from '../data/company';
+import { url } from '../lib/url';
+
+interface Props {
+  heading?: string;
+  text?: string;
+  query?: string;
+}
+const {
+  heading = 'Tell us what you need to pack.',
+  text = 'Send us the product, volume and quantity. Our marketing team will reply with options and a quotation.',
+  query = '',
+} = Astro.props;
+---
+
+<section class="close ground-deep" aria-labelledby="close-h">
+  <div class="wrap inner">
+    <div>
+      <h2 id="close-h">{heading}</h2>
+      <p>{text}</p>
+      <a class="tag" href={url(`contact/${query}`)}>Request a quote <Icon name="arrow" /></a>
+    </div>
+    <ul role="list" class="direct">
+      <li>
+        <span class="cap">Email</span>
+        <a href={`mailto:${company.email}`}><Icon name="mail" />{company.email}</a>
+      </li>
+      <li>
+        <span class="cap">Phone</span>
+        <a class="num" href={`tel:${company.phoneHref}`}><Icon name="phone" />{company.phone}</a>
+      </li>
+      <li>
+        <span class="cap">WhatsApp</span>
+        <a href={company.whatsapp} target="_blank" rel="noopener"><Icon name="chat" />Chat with sales</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .close {
+    padding-block: var(--space-2xl);
+    border-bottom: 2px dashed rgb(157 178 209 / 0.3);
+  }
+  .inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--space-xl);
+    align-items: end;
+  }
+  h2 {
+    font-size: var(--step-4);
+    max-width: 14ch;
+  }
+  p {
+    margin-block: var(--space-m) var(--space-l);
+    color: var(--steel);
+    font-size: var(--step-1);
+    max-width: 46ch;
+  }
+  .direct {
+    display: grid;
+    gap: 0;
+  }
+  .direct li {
+    padding-block: 1rem;
+    border-top: 2px dashed rgb(157 178 209 / 0.3);
+  }
+  .direct a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.3rem;
+    font-size: var(--step-1);
+    font-weight: 500;
+    color: #fff;
+    text-decoration-color: rgb(157 178 209 / 0.5);
+    overflow-wrap: anywhere;
+  }
+  .direct :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    color: var(--steel);
+  }
+  @media (max-width: 52rem) {
+    .inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

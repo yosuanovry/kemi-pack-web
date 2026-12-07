@@ -1,0 +1,52 @@
+---
+// Decorative barcode, drawn deterministically from a string so the same
+// label always prints the same bars. Not a scannable symbology.
+interface Props {
+  value: string;
+  height?: number;
+  showText?: boolean;
+  class?: string;
+}
+const { value, height = 44, showText = true, class: cls } = Astro.props;
+
+let h = 2166136261;
+const bars: { x: number; w: number }[] = [];
+let x = 0;
+const src = `*${value}*`;
+for (let i = 0; i < src.length; i++) {
+  h ^= src.charCodeAt(i);
+  h = Math.imul(h, 16777619) >>> 0;
+  for (let k = 0; k < 5; k++) {
+    const w = ((h >>> (k * 3)) & 3) + 1;
+    const gap = ((h >>> (k * 3 + 2)) & 1) + 1;
+    bars.push({ x, w });
+    x += w + gap;
+  }
+}
+const width = x;
+---
+
+<figure class:list={['barcode', cls]} aria-hidden="true">
+  <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" height={height}>
+    {bars.map((b) => <rect x={b.x} y="0" width={b.w} height={height} fill="currentColor" />)}
+  </svg>
+  {showText && <figcaption class="num">{value}</figcaption>}
+</figure>
+
+<style>
+  .barcode {
+    margin: 0;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .barcode svg {
+    width: 100%;
+    display: block;
+  }
+  figcaption {
+    font-size: 0.6875rem;
+    letter-spacing: 0.32em;
+    font-weight: 500;
+    text-align: center;
+  }
+</style>

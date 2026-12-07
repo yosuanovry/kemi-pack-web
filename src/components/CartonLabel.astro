@@ -1,0 +1,205 @@
+---
+// The first-viewport carton label: ship-from block, contents, and A–G
+// tear-off stubs that each open a catalog family.
+import Logo from './Logo.astro';
+import Barcode from './Barcode.astro';
+import Icon from './Icon.astro';
+import { categories } from '../data/products';
+import { company } from '../data/company';
+import { url } from '../lib/url';
+---
+
+<div class="carton label">
+  <div class="top">
+    <Logo size={52} tone="dark" />
+    <div class="from">
+      <span class="cap">Ship from</span>
+      <p>Lio Baru Asri, Blok AA3 &amp; AA5<br />Batu Ceper, Tangerang 15122</p>
+    </div>
+  </div>
+
+  <dl class="fields">
+    <div>
+      <dt class="cap">Contents</dt>
+      <dd>Primary packaging</dd>
+    </div>
+    <div>
+      <dt class="cap">For</dt>
+      <dd>Pharma · Biotech · Veterinary · Cosmetic · Food &amp; beverage</dd>
+    </div>
+  </dl>
+
+  <nav class="stubs" aria-label="Product families">
+    <ul role="list">
+      {
+        categories.map((c) => (
+          <li>
+            <a href={url(`products/${c.slug}/`)}>
+              <span class="code" aria-hidden="true">
+                {c.code}
+              </span>
+              <span class="name">{c.short}</span>
+              <span class="pull" aria-hidden="true">
+                <Icon name="arrow" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+      <li class="all">
+        <a href={url('products/')}>
+          <span class="name">Full catalog</span>
+          <span class="pull" aria-hidden="true">
+            <Icon name="arrow" />
+          </span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="foot">
+    <Barcode value="KEMI-PACK 15122" height={38} />
+    <p class="cap">{company.group} · Est. {company.founded}</p>
+  </div>
+</div>
+
+<style>
+  .carton {
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    display: grid;
+    gap: 1.1rem;
+    rotate: 0.6deg;
+    animation: place 1.1s var(--ease-out) both;
+  }
+  @keyframes place {
+    from {
+      translate: 0 1.25rem;
+      rotate: -1.5deg;
+    }
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.1rem;
+    border-bottom: var(--rule-w) solid var(--rule);
+  }
+  .from {
+    text-align: right;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+  .from .cap {
+    margin-bottom: 0.2rem;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+  }
+  .fields dd {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    margin-top: 0.2rem;
+  }
+  .stubs ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 2px dashed rgb(20 36 63 / 0.45);
+  }
+  .stubs li {
+    border-bottom: 2px dashed rgb(20 36 63 / 0.45);
+  }
+  .stubs li:nth-child(odd) {
+    border-right: 2px dashed rgb(20 36 63 / 0.45);
+  }
+  .stubs a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 3.1rem;
+    padding: 0.35rem 0.75rem;
+    text-decoration: none;
+    transition:
+      translate 0.45s var(--ease-out),
+      rotate 0.45s var(--ease-out),
+      background-color 0.2s;
+  }
+  .code {
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1;
+    width: 1.3rem;
+    color: var(--navy);
+  }
+  .name {
+    font-weight: 500;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+  .pull {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    opacity: 0.35;
+    transition:
+      background-color 0.2s,
+      opacity 0.2s;
+  }
+  .pull :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  /* the stub tears a little and takes the orange tag */
+  .stubs a:hover,
+  .stubs a:focus-visible {
+    background: #fff;
+    translate: 0 -2px;
+    rotate: -0.8deg;
+    outline-offset: -3px;
+  }
+  .stubs a:hover .pull,
+  .stubs a:focus-visible .pull {
+    opacity: 1;
+    background: var(--orange);
+    color: var(--navy-deep);
+  }
+  .all .name {
+    font-weight: 600;
+  }
+  .foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .foot :global(.barcode) {
+    width: min(15rem, 60%);
+  }
+  .foot p {
+    text-align: right;
+  }
+  @media (max-width: 30rem) {
+    .carton {
+      rotate: 0deg;
+    }
+    .from {
+      display: none;
+    }
+    .stubs ul {
+      grid-template-columns: 1fr;
+    }
+    .stubs li:nth-child(odd) {
+      border-right: 0;
+    }
+    .fields {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+</style>

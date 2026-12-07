@@ -1,0 +1,346 @@
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Brand, from the company-profile cover */
+  --navy: #1f3559;
+  --navy-deep: #0f1e36;
+  --navy-ink: #14243f;
+  --frame: #4a9ad4; /* the cover's blue frame; used for focus */
+  --orange: #ef7d22;
+  --orange-ink: #a8500b; /* orange that passes AA as text on stock */
+  --stock: #f4f3ef; /* label stock */
+  --gray: #e6e6e6;
+  --rule: #14243f;
+  --steel: #9db2d1; /* secondary text on navy, 5.3:1 */
+  --muted: #4c5a73; /* secondary text on stock, 6.6:1 */
+
+  --font: 'Poppins', system-ui, sans-serif;
+
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  --step-3: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  --step-4: clamp(2.375rem, 1.3rem + 4.4vw, 4.75rem);
+  --stencil: clamp(4.5rem, 3rem + 7vw, 9.5rem);
+
+  --space-2xs: 0.375rem;
+  --space-xs: 0.625rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --space-2xl: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  --max: 80rem;
+  --rule-w: 1.5px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-label: 0 1.5rem 3rem -1.25rem rgb(4 10 22 / 0.55), 0 0.25rem 0.75rem -0.25rem rgb(4 10 22 / 0.35);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+  color-scheme: light;
+  accent-color: var(--navy);
+  scrollbar-color: var(--navy) var(--gray);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: var(--navy-ink);
+  background: var(--stock);
+  font-feature-settings: 'tnum' 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+
+::selection {
+  background: var(--orange);
+  color: var(--navy-deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--frame);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--stock);
+  color: var(--navy-ink);
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ---------- Layout ---------- */
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+
+.ground-navy {
+  background: var(--navy);
+  color: #fff;
+}
+.ground-deep {
+  background: var(--navy-deep);
+  color: #fff;
+}
+.ground-stock {
+  background: var(--stock);
+  color: var(--navy-ink);
+}
+.ground-gray {
+  background: var(--gray);
+  color: var(--navy-ink);
+}
+
+.section {
+  padding-block: var(--space-2xl);
+}
+
+/* ---------- Label language ---------- */
+
+/* A field caption on a label: small tracked caps */
+.cap {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.ground-navy .cap,
+.ground-deep .cap {
+  color: var(--steel);
+}
+.ground-stock .cap,
+.ground-gray .cap,
+.label .cap {
+  color: var(--muted);
+}
+
+/* Label stock: off-white sheet with a navy rule */
+.label {
+  position: relative;
+  background: var(--stock);
+  color: var(--navy-ink);
+  border: var(--rule-w) solid var(--rule);
+}
+.ground-navy .label,
+.ground-deep .label {
+  box-shadow: var(--shadow-label);
+}
+
+/* Perforated tear line */
+.perf {
+  border: 0;
+  height: 0;
+  margin: 0;
+  border-top: 2px dashed currentColor;
+  opacity: 0.45;
+}
+
+/* Section heading block: heading + optional support line */
+.head {
+  display: grid;
+  gap: var(--space-s);
+  max-width: 42rem;
+  margin-bottom: var(--space-xl);
+}
+.head h2 {
+  font-size: var(--step-3);
+}
+.head p {
+  font-size: var(--step-1);
+  line-height: 1.55;
+}
+.ground-navy .head p,
+.ground-deep .head p {
+  color: var(--steel);
+}
+.ground-stock .head p,
+.ground-gray .head p {
+  color: var(--muted);
+}
+
+.prose {
+  max-width: 68ch;
+}
+.prose p + p {
+  margin-top: 1em;
+}
+
+/* ---------- Actions ---------- */
+
+/* The orange tag: the site's one primary action */
+.tag {
+  --notch: 1.1rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem 0.75rem calc(var(--notch) + 1.1rem);
+  background: var(--orange);
+  color: var(--navy-deep);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  clip-path: polygon(var(--notch) 0, 100% 0, 100% 100%, var(--notch) 100%, 0 50%);
+  -webkit-mask: radial-gradient(circle at calc(var(--notch) + 0.05rem) 50%, transparent 0.3rem, #000 0.34rem);
+  mask: radial-gradient(circle at calc(var(--notch) + 0.05rem) 50%, transparent 0.3rem, #000 0.34rem);
+  transform-origin: 0 50%;
+  transition: transform 0.5s var(--ease-out), background-color 0.2s;
+}
+.tag svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform 0.4s var(--ease-out);
+}
+.tag:hover {
+  background: #f38d39;
+  transform: rotate(-2.5deg);
+}
+.tag:hover svg {
+  transform: translateX(3px);
+}
+.tag:active {
+  transform: rotate(0) scale(0.98);
+}
+.tag:focus-visible {
+  outline: none;
+  transform: rotate(-2.5deg);
+  box-shadow: inset 0 0 0 3px var(--navy-deep);
+}
+.tag[disabled],
+.tag[aria-disabled='true'] {
+  background: var(--gray);
+  color: var(--muted);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Quiet secondary action: underlined text with an arrow */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+}
+.link-arrow svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.35s var(--ease-out);
+}
+.link-arrow:hover svg {
+  transform: translateX(4px);
+}
+.ground-navy .link-arrow,
+.ground-deep .link-arrow {
+  text-decoration-color: var(--steel);
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

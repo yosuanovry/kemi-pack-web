@@ -1,0 +1,356 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Barcode from '../components/Barcode.astro';
+import Icon from '../components/Icon.astro';
+import { company } from '../data/company';
+import { categories } from '../data/products';
+import { url } from '../lib/url';
+---
+
+<Base
+  title="Contact"
+  description="Request a quote from Kemi-Pack for vials, ampoules, syringes, bottles, tubes, IV caps and stoppers. Email marketing@kemi-pack.com or call +62 851 8818 8891."
+>
+  <PageHead
+    title="Request a quote"
+    lede="Tell us what you need to pack. Our marketing team replies with options, availability and a quotation."
+  />
+
+  <section class="section ground-stock" aria-label="Quote request and contact details">
+    <div class="wrap layout">
+      <form class="label form" id="quote" novalidate>
+        <div class="notice" role="note">
+          <Icon name="alert" />
+          <p>
+            <strong>Preview site.</strong> This form is not connected yet. For a real request, email{' '}
+            <a href={`mailto:${company.email}`}>{company.email}</a>.
+          </p>
+        </div>
+
+        <fieldset>
+          <legend class="cap">About you</legend>
+          <div class="grid2">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" />
+              <p class="err" id="name-err" hidden>Enter your name.</p>
+            </div>
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" autocomplete="organization" required maxlength="120" />
+              <p class="err" id="company-err" hidden>Enter your company name.</p>
+            </div>
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="160" />
+              <p class="err" id="email-err" hidden>Enter an email address like name@company.com.</p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone or WhatsApp <span class="opt">optional</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" pattern="[0-9+()\-\s]{6,30}" />
+              <p class="err" id="phone-err" hidden>Use digits, spaces and + only.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="cap">What you need</legend>
+          <div class="field">
+            <label for="family">Product family</label>
+            <select id="family" name="family" required>
+              <option value="">Choose a family</option>
+              {categories.map((c) => <option value={c.slug}>{c.code} · {c.name}</option>)}
+              <option value="other">Not sure / other</option>
+            </select>
+            <p class="err" id="family-err" hidden>Choose a product family, or "Not sure".</p>
+          </div>
+          <div class="field">
+            <label for="details">Item, size and quantity</label>
+            <textarea
+              id="details"
+              name="details"
+              rows="5"
+              required
+              minlength="10"
+              maxlength="2000"
+              aria-describedby="details-hint"></textarea>
+            <p class="hint" id="details-hint">For example: 10 ml amber tubular vials, Type I, 50,000 pcs per month.</p>
+            <p class="err" id="details-err" hidden>Describe what you need in at least 10 characters.</p>
+          </div>
+        </fieldset>
+
+        <!-- Honeypot: hidden from people, filled by bots -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="field check">
+          <input id="consent" name="consent" type="checkbox" required />
+          <label for="consent">
+            I agree that Kemi-Pack may use these details to reply to my request, as described in the{' '}
+            <a href={url('privacy/')}>privacy policy</a>.
+          </label>
+          <p class="err" id="consent-err" hidden>Tick the box so we can reply to you.</p>
+        </div>
+
+        <div class="submit">
+          <button class="tag" type="submit">Send request <Icon name="arrow" /></button>
+          <p class="status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <aside class="label direct" aria-labelledby="direct-h">
+        <h2 id="direct-h" class="cap">Or reach us directly</h2>
+        <ul role="list">
+          <li>
+            <span class="cap">Email</span>
+            <a href={`mailto:${company.email}`}>{company.email}</a>
+          </li>
+          <li>
+            <span class="cap">Phone</span>
+            <a class="num" href={`tel:${company.phoneHref}`}>{company.phone}</a>
+          </li>
+          <li>
+            <span class="cap">WhatsApp</span>
+            <a href={company.whatsapp} target="_blank" rel="noopener">Chat with sales</a>
+          </li>
+          <li>
+            <span class="cap">Warehouse &amp; office</span>
+            <address>{company.address.lines.map((l) => <span>{l}</span>)}</address>
+            <a
+              class="link-arrow"
+              href="https://www.google.com/maps/search/?api=1&query=Kawasan+Pergudangan+Lio+Baru+Asri+Batu+Ceper+Tangerang"
+              target="_blank"
+              rel="noopener">Open in Google Maps <Icon name="arrow" /></a
+            >
+          </li>
+        </ul>
+        <Barcode value="KEMI-PACK 15122" height={30} />
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('quote') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const fields = ['name', 'company', 'email', 'phone', 'family', 'details', 'consent'];
+
+    // Prefill the family from ?family= links on product pages
+    const fam = new URLSearchParams(location.search).get('family');
+    const select = form.querySelector<HTMLSelectElement>('#family');
+    if (fam && select && [...select.options].some((o) => o.value === fam)) select.value = fam;
+
+    const check = (id: string) => {
+      const el = form.querySelector<HTMLInputElement>(`#${id}`)!;
+      const err = form.querySelector<HTMLElement>(`#${id}-err`)!;
+      if (el.type !== 'checkbox') el.value = el.value.trimStart();
+      const ok = el.checkValidity() && (el.type === 'checkbox' || !el.required || el.value.trim() !== '');
+      err.hidden = ok;
+      el.setAttribute('aria-invalid', String(!ok));
+      if (!ok) el.setAttribute('aria-describedby', [el.getAttribute('aria-describedby'), `${id}-err`].filter(Boolean).join(' '));
+      return ok;
+    };
+
+    fields.forEach((id) => {
+      const el = form.querySelector<HTMLInputElement>(`#${id}`)!;
+      el.addEventListener('blur', () => el.value !== '' && check(id));
+      el.addEventListener('change', () => el.getAttribute('aria-invalid') === 'true' && check(id));
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const hp = form.querySelector<HTMLInputElement>('#website')!;
+      if (hp.value) return; // bot
+      const bad = fields.filter((id) => !check(id));
+      if (bad.length) {
+        status.textContent = `Please fix ${bad.length} field${bad.length > 1 ? 's' : ''} above.`;
+        status.dataset.state = 'error';
+        form.querySelector<HTMLElement>(`#${bad[0]}`)?.focus();
+        return;
+      }
+      status.dataset.state = 'ok';
+      status.textContent =
+        'Thank you. This preview does not send messages yet: please email marketing@kemi-pack.com with the same details.';
+    });
+  }
+</script>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+  .form {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background: #fff;
+    display: grid;
+    gap: var(--space-l);
+  }
+  .notice {
+    display: grid;
+    grid-template-columns: 1.4rem 1fr;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    background: var(--gray);
+    font-size: 0.9375rem;
+  }
+  .notice :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+    color: var(--navy);
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: grid;
+    gap: var(--space-m);
+  }
+  legend {
+    padding: 0 0 var(--space-xs);
+    margin-bottom: var(--space-s);
+    width: 100%;
+    border-bottom: var(--rule-w) solid var(--rule);
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-m);
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+  label {
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+  .opt {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.85rem;
+    border: var(--rule-w) solid rgb(20 36 63 / 0.55);
+    border-radius: 0;
+    background: var(--stock);
+    caret-color: var(--orange-ink);
+    transition:
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+  textarea {
+    resize: vertical;
+    line-height: 1.5;
+  }
+  input:hover,
+  select:hover,
+  textarea:hover {
+    border-color: var(--rule);
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--frame);
+    outline-offset: 0;
+    background: #fff;
+    border-color: var(--rule);
+  }
+  [aria-invalid='true'] {
+    border-color: #b3261e !important;
+    background: #fdf3f2 !important;
+  }
+  .hint {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .err {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #b3261e;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .check {
+    grid-template-columns: 1.25rem 1fr;
+    column-gap: 0.75rem;
+  }
+  .check input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+  }
+  .check label {
+    font-weight: 400;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .check .err {
+    grid-column: 2;
+  }
+  .submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m);
+  }
+  .status {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    max-width: 40ch;
+  }
+  .status[data-state='error'] {
+    color: #b3261e;
+  }
+  .status[data-state='ok'] {
+    color: var(--navy);
+  }
+  .direct {
+    padding: var(--space-m);
+    display: grid;
+    gap: var(--space-m);
+    position: sticky;
+    top: 6rem;
+  }
+  .direct ul li {
+    display: grid;
+    gap: 0.2rem;
+    padding-block: var(--space-s);
+    border-top: 2px dashed rgb(20 36 63 / 0.3);
+  }
+  .direct ul a:not(.link-arrow) {
+    font-weight: 600;
+    font-size: var(--step-1);
+    overflow-wrap: anywhere;
+  }
+  address {
+    font-style: normal;
+    display: grid;
+  }
+  @media (max-width: 52rem) {
+    .layout,
+    .grid2 {
+      grid-template-columns: 1fr;
+    }
+    .direct {
+      position: static;
+    }
+  }
+</style>

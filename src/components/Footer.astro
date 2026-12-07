@@ -1,0 +1,126 @@
+---
+import Logo from './Logo.astro';
+import Barcode from './Barcode.astro';
+import { company } from '../data/company';
+import { categories } from '../data/products';
+import { url } from '../lib/url';
+---
+
+<footer class="site-footer ground-deep">
+  <div class="wrap grid">
+    <div class="id">
+      <Logo size={48} />
+      <p>Primary packaging for pharmaceutical, biotechnology, veterinary, cosmetic, food and beverage manufacturers. Part of the KGI Group.</p>
+    </div>
+
+    <div>
+      <span class="cap">Ship from</span>
+      <address>
+        {company.address.lines.map((l) => <span>{l}</span>)}
+      </address>
+    </div>
+
+    <div>
+      <span class="cap">Contact</span>
+      <ul role="list" class="links">
+        <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        <li><a class="num" href={`tel:${company.phoneHref}`}>{company.phone}</a></li>
+        <li><a href={company.whatsapp} rel="noopener" target="_blank">WhatsApp</a></li>
+      </ul>
+    </div>
+
+    <nav aria-label="Catalog">
+      <span class="cap">Catalog</span>
+      <ul role="list" class="links">
+        {
+          categories.map((c) => (
+            <li>
+              <span class="code" aria-hidden="true">{c.code}</span>
+              <a href={url(`products/${c.slug}/`)}>{c.short}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap base">
+    <p>© {new Date().getFullYear()} {company.legalName}</p>
+    <a href={url('privacy/')}>Privacy policy</a>
+    <Barcode value="KGI-KEMIPACK-2025" height={22} showText={false} class="bc" />
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-top: var(--space-xl);
+    font-size: 0.9375rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: var(--space-l);
+    padding-bottom: var(--space-xl);
+  }
+  .id p {
+    margin-top: var(--space-m);
+    color: var(--steel);
+    max-width: 30ch;
+  }
+  .cap {
+    margin-bottom: var(--space-s);
+  }
+  address {
+    font-style: normal;
+    display: grid;
+    color: #fff;
+  }
+  .links {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .links a {
+    color: #fff;
+    text-decoration-color: rgb(157 178 209 / 0.5);
+  }
+  .links a:hover {
+    text-decoration-color: #fff;
+  }
+  .code {
+    display: inline-block;
+    width: 1.4em;
+    font-weight: 700;
+    color: var(--steel);
+  }
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+    padding-block: var(--space-m);
+    border-top: 2px dashed rgb(157 178 209 / 0.3);
+    color: var(--steel);
+    font-size: 0.8125rem;
+  }
+  .base a {
+    color: var(--steel);
+  }
+  .base :global(.bc) {
+    margin-left: auto;
+    width: 9rem;
+    color: rgb(157 178 209 / 0.6);
+  }
+  @media (max-width: 60rem) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .id {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 30rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
