@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Automatic deploys are paused while the site is offline.
+# To resume, add back:  push: { branches: [main] }
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
