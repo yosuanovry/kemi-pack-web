@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T00:00:00Z",
+  "title": "Design System: Kemi-Pack",
+  "extensions": {
+    "colorMeta": {
+      "navy": { "role": "primary", "displayName": "Cover Navy", "canonical": "#1f3559", "tonalRamp": ["oklch(15% 0.04 260)", "oklch(25% 0.06 260)", "oklch(33% 0.07 260)", "oklch(45% 0.08 260)", "oklch(57% 0.07 260)", "oklch(69% 0.05 260)", "oklch(81% 0.03 260)", "oklch(95% 0.01 260)"] },
+      "navy-deep": { "role": "primary", "displayName": "Night Navy", "canonical": "#0f1e36", "tonalRamp": ["oklch(15% 0.04 262)", "oklch(22% 0.05 262)", "oklch(32% 0.06 262)", "oklch(44% 0.07 262)", "oklch(56% 0.06 262)", "oklch(68% 0.05 262)", "oklch(81% 0.03 262)", "oklch(95% 0.01 262)"] },
+      "navy-ink": { "role": "primary", "displayName": "Label Ink", "canonical": "#14243f", "tonalRamp": ["oklch(15% 0.04 260)", "oklch(25% 0.05 260)", "oklch(35% 0.06 260)", "oklch(46% 0.06 260)", "oklch(58% 0.05 260)", "oklch(70% 0.04 260)", "oklch(82% 0.02 260)", "oklch(95% 0.01 260)"] },
+      "frame": { "role": "tertiary", "displayName": "Cover Frame Blue", "canonical": "#4a9ad4", "tonalRamp": ["oklch(18% 0.05 245)", "oklch(30% 0.08 245)", "oklch(42% 0.10 245)", "oklch(54% 0.11 245)", "oklch(65% 0.11 245)", "oklch(75% 0.08 245)", "oklch(85% 0.05 245)", "oklch(95% 0.02 245)"] },
+      "orange": { "role": "secondary", "displayName": "Tag Orange", "canonical": "#ef7d22", "tonalRamp": ["oklch(20% 0.05 55)", "oklch(32% 0.09 55)", "oklch(45% 0.12 55)", "oklch(58% 0.15 55)", "oklch(70% 0.17 55)", "oklch(78% 0.13 55)", "oklch(87% 0.07 55)", "oklch(95% 0.03 55)"] },
+      "orange-hover": { "role": "secondary", "displayName": "Tag Orange, lifted", "canonical": "#f38d39" },
+      "orange-ink": { "role": "secondary", "displayName": "Burnt Orange Ink", "canonical": "#a8500b" },
+      "stock": { "role": "neutral", "displayName": "Label Stock", "canonical": "#f4f3ef", "tonalRamp": ["oklch(15% 0.005 95)", "oklch(27% 0.005 95)", "oklch(40% 0.006 95)", "oklch(53% 0.006 95)", "oklch(66% 0.006 95)", "oklch(78% 0.006 95)", "oklch(88% 0.006 95)", "oklch(96.5% 0.005 95)"] },
+      "label-white": { "role": "neutral", "displayName": "Label Face", "canonical": "#ffffff" },
+      "gray": { "role": "neutral", "displayName": "Logo Panel Gray", "canonical": "#e6e6e6", "tonalRamp": ["oklch(15% 0 0)", "oklch(27% 0 0)", "oklch(40% 0 0)", "oklch(53% 0 0)", "oklch(66% 0 0)", "oklch(78% 0 0)", "oklch(92% 0 0)", "oklch(97% 0 0)"] },
+      "rule": { "role": "neutral", "displayName": "Rule Navy", "canonical": "#14243f" },
+      "steel": { "role": "neutral", "displayName": "Steel", "canonical": "#9db2d1", "tonalRamp": ["oklch(18% 0.02 255)", "oklch(30% 0.03 255)", "oklch(42% 0.04 255)", "oklch(54% 0.04 255)", "oklch(66% 0.04 255)", "oklch(75% 0.04 255)", "oklch(85% 0.03 255)", "oklch(95% 0.01 255)"] },
+      "muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#4c5a73" },
+      "error": { "role": "neutral", "displayName": "Error Red", "canonical": "#b3261e" },
+      "error-wash": { "role": "neutral", "displayName": "Error Wash", "canonical": "#fdf3f2" }
+    },
+    "typographyMeta": {
+      "stencil": { "displayName": "Stencil", "purpose": "Family code letters A to G; solid navy on stock, stroked Steel on navy." },
+      "display": { "displayName": "Display", "purpose": "One per page: hero and page-head h1, closing call to action." },
+      "headline": { "displayName": "Headline", "purpose": "Section heads, catalog family names, pull quote." },
+      "title": { "displayName": "Title", "purpose": "Manifest terms, family rows, product item names, prev/next." },
+      "lead": { "displayName": "Lead", "purpose": "Support line under headings; manifest definitions." },
+      "body": { "displayName": "Body", "purpose": "Running text, max 68ch." },
+      "small": { "displayName": "Small", "purpose": "Carton field values, hints, chips, nav." },
+      "label": { "displayName": "Field Caption", "purpose": "Uppercase tracked caps that caption label fields; never a kicker." }
+    },
+    "shadows": [
+      { "name": "label-lift", "value": "0 1.5rem 3rem -1.25rem rgb(4 10 22 / 0.55), 0 0.25rem 0.75rem -0.25rem rgb(4 10 22 / 0.35)", "purpose": "A label sheet on a navy or deep ground." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Every physical motion: tag tilt, stub tear, arrow nudge, carton settle." },
+      { "name": "tag-tilt", "value": "rotate(-2.5deg) over 0.5s ease-out, origin at the eyelet", "purpose": "Orange tag hover and focus." },
+      { "name": "stub-tear", "value": "translate 0 -2px, rotate -0.8deg over 0.45s ease-out", "purpose": "Carton stub hover and focus." },
+      { "name": "carton-settle", "value": "1.1s ease-out from translate 0 1.25rem, rotate -1.5deg", "purpose": "First-viewport carton arrival." },
+      { "name": "reduced-motion", "value": "all durations 0.01ms", "purpose": "prefers-reduced-motion collapses every transition and animation." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "30rem" },
+      { "name": "sm", "value": "40rem" },
+      { "name": "md", "value": "52rem" },
+      { "name": "lg", "value": "60rem" }
+    ],
+    "strokes": [
+      { "name": "rule", "value": "1.5px solid #14243f", "purpose": "Label edge and field boundary." },
+      { "name": "perf-stock", "value": "2px dashed rgb(20 36 63 / 0.35)", "purpose": "Tear line between items on stock (0.3 to 0.45 alpha in use)." },
+      { "name": "perf-navy", "value": "2px dashed rgb(157 178 209 / 0.4)", "purpose": "Tear line between items on navy (0.3 to 0.45 alpha in use)." },
+      { "name": "focus", "value": "3px solid #4a9ad4, offset 3px", "purpose": "Global focus outline." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Orange Tag",
+      "kind": "button",
+      "refersTo": "tag",
+      "description": "The site's one primary action: a notched shipping tag with an eyelet.",
+      "html": "<a class=\"ds-tag\" href=\"#\">Request a quote <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-tag { --notch: 1.1rem; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.75rem 1.5rem 0.75rem calc(var(--notch) + 1.1rem); background: var(--orange, #ef7d22); color: var(--navy-deep, #0f1e36); font-family: Poppins, system-ui, sans-serif; font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; clip-path: polygon(var(--notch) 0, 100% 0, 100% 100%, var(--notch) 100%, 0 50%); -webkit-mask: radial-gradient(circle at calc(var(--notch) + 0.05rem) 50%, transparent 0.3rem, #000 0.34rem); mask: radial-gradient(circle at calc(var(--notch) + 0.05rem) 50%, transparent 0.3rem, #000 0.34rem); transform-origin: 0 50%; transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), background-color 0.2s; } .ds-tag svg { width: 1.1rem; height: 1.1rem; transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); } .ds-tag:hover { background: #f38d39; transform: rotate(-2.5deg); } .ds-tag:hover svg { transform: translateX(3px); } .ds-tag:active { transform: rotate(0) scale(0.98); } .ds-tag:focus-visible { outline: none; transform: rotate(-2.5deg); box-shadow: inset 0 0 0 3px var(--navy-deep, #0f1e36); }"
+    },
+    {
+      "name": "Arrow Link",
+      "kind": "button",
+      "refersTo": "link-arrow",
+      "description": "Quiet secondary action: underlined semibold text with a sliding arrow.",
+      "html": "<a class=\"ds-link-arrow\" href=\"#\">Browse the catalog <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-link-arrow { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; font-family: Poppins, system-ui, sans-serif; font-weight: 600; color: var(--navy-ink, #14243f); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; } .ds-link-arrow svg { width: 1rem; height: 1rem; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-link-arrow:hover svg { transform: translateX(4px); } .ds-link-arrow:focus-visible { outline: 3px solid var(--frame, #4a9ad4); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Label Sheet with Field Captions",
+      "kind": "card",
+      "refersTo": "label-sheet",
+      "description": "Off-white label stock with a navy rule; tracked caps caption each field.",
+      "html": "<div class=\"ds-label\"><div class=\"ds-label__top\"><span class=\"ds-cap\">Ship from</span><p>Lio Baru Asri, Blok AA3 &amp; AA5<br>Batu Ceper, Tangerang 15122</p></div><dl class=\"ds-label__fields\"><div><dt class=\"ds-cap\">Contents</dt><dd>Primary packaging</dd></div><div><dt class=\"ds-cap\">Range</dt><dd class=\"ds-num\">1 ml to 1,000 ml</dd></div></dl></div>",
+      "css": ".ds-label { background: var(--stock, #f4f3ef); color: var(--navy-ink, #14243f); border: 1.5px solid var(--rule, #14243f); padding: 1.5rem; display: grid; gap: 1.1rem; font-family: Poppins, system-ui, sans-serif; max-width: 26rem; rotate: 0.6deg; box-shadow: 0 1.5rem 3rem -1.25rem rgb(4 10 22 / 0.55), 0 0.25rem 0.75rem -0.25rem rgb(4 10 22 / 0.35); } .ds-label p { margin: 0.2rem 0 0; font-size: 0.8125rem; line-height: 1.45; } .ds-label__top { padding-bottom: 1.1rem; border-bottom: 1.5px solid var(--rule, #14243f); } .ds-label__fields { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; margin: 0; } .ds-label__fields dd { margin: 0.2rem 0 0; font-weight: 600; font-size: 0.9375rem; line-height: 1.35; } .ds-cap { display: block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.3; color: var(--muted, #4c5a73); } .ds-num { font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Tear-off Stub",
+      "kind": "custom",
+      "refersTo": "stub",
+      "description": "Signature interaction: a perforated stub tears up slightly and takes the orange tag on hover and focus.",
+      "html": "<ul class=\"ds-stubs\"><li><a href=\"#\"><span class=\"ds-stub__code\">A</span><span class=\"ds-stub__name\">Glass</span><span class=\"ds-stub__pull\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></span></a></li><li><a href=\"#\"><span class=\"ds-stub__code\">B</span><span class=\"ds-stub__name\">Syringes</span><span class=\"ds-stub__pull\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></span></a></li></ul>",
+      "css": ".ds-stubs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; background: var(--stock, #f4f3ef); border-top: 2px dashed rgb(20 36 63 / 0.45); font-family: Poppins, system-ui, sans-serif; color: var(--navy-ink, #14243f); max-width: 26rem; } .ds-stubs li { border-bottom: 2px dashed rgb(20 36 63 / 0.45); } .ds-stubs li:nth-child(odd) { border-right: 2px dashed rgb(20 36 63 / 0.45); } .ds-stubs a { display: flex; align-items: center; gap: 0.7rem; min-height: 3.1rem; padding: 0.35rem 0.75rem; color: inherit; text-decoration: none; transition: translate 0.45s cubic-bezier(0.16,1,0.3,1), rotate 0.45s cubic-bezier(0.16,1,0.3,1), background-color 0.2s; } .ds-stub__code { font-weight: 700; font-size: 1.5rem; line-height: 1; width: 1.3rem; color: var(--navy, #1f3559); } .ds-stub__name { font-weight: 500; font-size: 0.9375rem; } .ds-stub__pull { margin-left: auto; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; opacity: 0.35; transition: background-color 0.2s, opacity 0.2s; } .ds-stub__pull svg { width: 1rem; height: 1rem; } .ds-stubs a:hover, .ds-stubs a:focus-visible { background: #fff; translate: 0 -2px; rotate: -0.8deg; } .ds-stubs a:focus-visible { outline: 3px solid var(--frame, #4a9ad4); outline-offset: -3px; } .ds-stubs a:hover .ds-stub__pull, .ds-stubs a:focus-visible .ds-stub__pull { opacity: 1; background: var(--orange, #ef7d22); color: var(--navy-deep, #0f1e36); }"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky navy strip read as the label's top field; current page underlined orange.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav__brand\">KEMI-PACK</span><ul><li><a href=\"#\">Home</a></li><li><a href=\"#\" aria-current=\"page\">Products</a></li><li><a href=\"#\">Contact</a></li></ul></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 2rem; min-height: 4.5rem; padding-inline: 1.5rem; background: var(--navy, #1f3559); border-bottom: 2px dashed rgb(157 178 209 / 0.45); font-family: Poppins, system-ui, sans-serif; } .ds-nav__brand { align-self: stretch; display: flex; align-items: center; padding-right: 2rem; border-right: 2px dashed rgb(157 178 209 / 0.45); color: #fff; font-weight: 700; letter-spacing: 0.04em; } .ds-nav ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; } .ds-nav a { display: inline-block; padding-block: 0.6rem; font-weight: 500; font-size: 0.9375rem; color: #fff; text-decoration: none; border-bottom: 2px solid transparent; transition: border-color 0.2s; } .ds-nav a:hover { border-color: var(--steel, #9db2d1); } .ds-nav a[aria-current='page'] { border-color: var(--orange, #ef7d22); } .ds-nav a:focus-visible { outline: 3px solid var(--frame, #4a9ad4); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Catalog Running Header",
+      "kind": "nav",
+      "refersTo": "runner-item",
+      "description": "Sticky strip naming the family in view; the active family takes the orange tag fill.",
+      "html": "<ol class=\"ds-runner\"><li><a href=\"#\"><b>A</b><span>Glass</span></a></li><li><a href=\"#\" aria-current=\"true\"><b>B</b><span>Syringes</span></a></li><li><a href=\"#\"><b>C</b><span>Plastic</span></a></li></ol>",
+      "css": ".ds-runner { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; background: var(--stock, #f4f3ef); border-bottom: 1.5px solid var(--rule, #14243f); font-family: Poppins, system-ui, sans-serif; } .ds-runner a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 3.25rem; padding-inline: 0.85rem; white-space: nowrap; text-decoration: none; font-size: 0.875rem; font-weight: 500; color: var(--muted, #4c5a73); transition: color 0.2s, background-color 0.2s; } .ds-runner b { font-weight: 700; color: var(--navy-ink, #14243f); } .ds-runner a:hover { color: var(--navy-ink, #14243f); } .ds-runner a[aria-current] { background: var(--orange, #ef7d22); color: var(--navy-deep, #0f1e36); } .ds-runner a:focus-visible { outline: 3px solid var(--frame, #4a9ad4); outline-offset: -3px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Square ruled chip for standards, industries and product items; not interactive.",
+      "html": "<ul class=\"ds-chips\"><li>ISO 9001</li><li>ISO 15378</li><li>USP/EP</li></ul>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; font-family: Poppins, system-ui, sans-serif; } .ds-chips li { padding: 0.3rem 0.75rem; border: 1.5px solid var(--rule, #14243f); color: var(--navy-ink, #14243f); font-size: 0.875rem; font-weight: 500; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square stock-filled field; turns white with a Frame Blue outline on focus.",
+      "html": "<label class=\"ds-field\"><span>Company</span><input type=\"text\" placeholder=\"PT. ...\"></label>",
+      "css": ".ds-field { display: grid; gap: 0.4rem; font-family: Poppins, system-ui, sans-serif; color: var(--navy-ink, #14243f); max-width: 22rem; } .ds-field span { font-weight: 500; font-size: 0.9375rem; } .ds-field input { min-height: 3rem; padding: 0.7rem 0.85rem; border: 1.5px solid rgb(20 36 63 / 0.55); border-radius: 0; background: var(--stock, #f4f3ef); font: inherit; color: inherit; caret-color: var(--orange-ink, #a8500b); transition: border-color 0.2s, background-color 0.2s; } .ds-field input:hover { border-color: var(--rule, #14243f); } .ds-field input:focus-visible { outline: 3px solid var(--frame, #4a9ad4); outline-offset: 0; background: #fff; border-color: var(--rule, #14243f); } .ds-field input[aria-invalid='true'] { border-color: #b3261e; background: #fdf3f2; }"
+    },
+    {
+      "name": "Catalog Family Row",
+      "kind": "custom",
+      "refersTo": "family-row",
+      "description": "Navy index row: stroked stencil letter, name and lede, go box that takes orange on hover.",
+      "html": "<a class=\"ds-family\" href=\"#\"><span class=\"ds-family__code\">E</span><span><span class=\"ds-family__name\">Tubes</span><span class=\"ds-family__lede\">Aluminium collapsible, ABL and PBL.</span></span><span class=\"ds-family__go\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></span></a>",
+      "css": ".ds-family { display: grid; grid-template-columns: 5rem 1fr 3rem; align-items: center; gap: 1.5rem; padding: 1.5rem; background: var(--navy, #1f3559); color: #fff; text-decoration: none; border-block: 2px dashed rgb(157 178 209 / 0.4); font-family: Poppins, system-ui, sans-serif; } .ds-family__code { font-size: 4rem; font-weight: 700; line-height: 0.85; color: transparent; -webkit-text-stroke: 1.5px var(--steel, #9db2d1); transition: color 0.3s; } .ds-family__name { display: block; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; } .ds-family__lede { display: block; color: var(--steel, #9db2d1); } .ds-family__go { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1.5px solid rgb(157 178 209 / 0.45); transition: background-color 0.25s, border-color 0.25s, color 0.25s; } .ds-family__go svg { width: 1.25rem; height: 1.25rem; } .ds-family:hover .ds-family__code, .ds-family:focus-visible .ds-family__code { color: #fff; -webkit-text-stroke-color: #fff; } .ds-family:hover .ds-family__go, .ds-family:focus-visible .ds-family__go { background: var(--orange, #ef7d22); border-color: var(--orange, #ef7d22); color: var(--navy-deep, #0f1e36); } .ds-family:focus-visible { outline: 3px solid var(--frame, #4a9ad4); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Stock Label",
+    "overview": "Kemi-Pack is shown as a working stockroom. Every product family is a labelled carton from the Tangerang warehouse, and the site is built from the materials of that carton: navy grounds that own whole bands edge to edge, off-white label stock ruled in navy, field captions in small tracked caps, authored barcodes, perforated tear lines, and huge stencil letters A to G that code each family. Nothing is decorated for its own sake; every device is something a printed shipping label actually carries.\n\nThe system is dense and factual in the way a procurement reader wants: specs, sizes, standards and addresses set as label fields, not as marketing cards. Orange is the one loud thing and it is scarce. It marks the primary action (the orange tag) and the item currently in hand (a pulled stub, the running header's active family, the current nav page). Everything else is navy, stock, and rule.\n\nDepth is physical rather than digital. A label sitting on a navy band casts a soft paper shadow and sits a fraction of a degree off square, as if stuck on by hand. Interaction is the same physics: stubs tear slightly upward when you reach for them, the tag tilts on its notch.",
+    "keyCharacteristics": [
+      "Navy owns full-bleed bands; content sits on label stock with 1.5px navy rules.",
+      "Square corners everywhere; the only silhouettes are the notched tag and the perforation.",
+      "Field captions in 11px tracked caps label data, never introduce headings.",
+      "Orange marks the primary action and the active item only.",
+      "Stencil letters A to G are the catalog's code system.",
+      "One typeface, Poppins, carrying the whole hierarchy by size and weight."
+    ],
+    "rules": [
+      { "name": "The Navy Owns the Band Rule", "body": "Navy and Night Navy are grounds for whole sections, edge to edge, never boxes floating on stock. A page alternates bands: navy, stock, gray, deep.", "section": "colors" },
+      { "name": "The Scarce Orange Rule", "body": "Orange fills exactly two kinds of thing: the primary action and the active item. If two oranges compete in a viewport that is not the action and its active item, one is wrong.", "section": "colors" },
+      { "name": "The Ground-Tuned Secondary Rule", "body": "Secondary text is Steel on navy and Muted Ink on stock or gray. Never lower opacity on white or navy-ink to fake a secondary tone.", "section": "colors" },
+      { "name": "The Field Caption Rule", "body": "Tracked caps caption a value, the way a label names its fields (Ship from, Contents, Email, Range). They sit directly above or beside the data they name, never above a section heading as an introduction.", "section": "typography" },
+      { "name": "The Tabular Numbers Rule", "body": "Phone numbers, SKUs and figures that line up take tabular numerals (`.num`).", "section": "typography" },
+      { "name": "The Paper on a Ground Rule", "body": "Only a label sheet on a dark band casts a shadow. Cards, chips, buttons and inputs on stock are flat and ruled.", "section": "elevation" },
+      { "name": "The Two Strokes Rule", "body": "Solid 1.5px rule means \"edge of the label or a field boundary\"; 2px dashed means \"tear here, the next item starts\". Do not use dashed for a container edge or solid for a list separator.", "section": "shapes" }
+    ],
+    "dos": [
+      "**Do** give navy and Night Navy whole bands, edge to edge, and alternate them with stock and gray.",
+      "**Do** put content on label stock with a 1.5px navy rule, captioned by 0.6875rem tracked caps fields.",
+      "**Do** separate repeated items with the 2px dashed perforation, Steel on navy and navy-ink on stock.",
+      "**Do** keep orange for the orange tag and the active item (pulled stub, running-header family, current page) only.",
+      "**Do** code product families with stencil letters A to G, solid on stock, stroked on navy.",
+      "**Do** keep corners square and focus outlines 3px Frame Blue.",
+      "**Do** honor reduced motion: every tilt, tear and settle collapses to an instant change."
+    ],
+    "donts": [
+      "**Don't** round corners or add shadows to anything but a label sheet on a dark ground.",
+      "**Don't** use orange as text on stock, as a section ground, or for more than one action per view.",
+      "**Don't** introduce a second typeface; Poppins is pinned by the brand.",
+      "**Don't** use tracked caps as a kicker above a heading; caps caption data.",
+      "**Don't** lay out an equal card row or an icon feature strip; use manifest rows, family rows and label sheets."
+    ]
+  }
+}
